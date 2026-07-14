@@ -1,0 +1,435 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  /* Menggunakan background.jpg sebagai latar utama */
+  background-image: url("assets/backround.jpg") !important;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Layer transparan di atas background agar suasana web tetap hangat dan gemas */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Dari 0.45 kita turunkan jadi 0.15 agar lapisan pink-nya tipis sekali dan gambar di belakangnya terlihat sangat jelas */
+  background: rgba(255, 229, 236, 0.15) !important;
+  z-index: -2;
+}
+
+/* Halaman pembuka kini menggunakan background yang sama agar serasi */
+.cover-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Menggunakan gradasi transparan super tipis di atas gambar */
+  background-image:
+    linear-gradient(rgba(255, 240, 245, 0.3), rgba(255, 240, 245, 0.45)),
+    url("../assets/backround.jpg") !important;
+  background-size: cover;
+  background-position: center;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.5s ease;
+}
+
+.konten-cover {
+  text-align: center;
+  padding: 30px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  max-width: 400px;
+  width: 90%;
+  border: 4px double #ffb3c6;
+}
+
+.amplop {
+  font-size: 4rem;
+  margin-bottom: 15px;
+  animation: pulse 1.5s infinite;
+  display: inline-block;
+}
+
+.konten-cover h2 {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.2rem;
+  color: #ff4d6d;
+  margin-bottom: 5px;
+}
+
+.konten-cover p {
+  font-size: 0.9rem;
+  color: #777;
+  margin-bottom: 25px;
+}
+
+.btn-buka {
+  background-color: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-buka:hover {
+  transform: scale(1.05);
+  background-color: #ff758f;
+  box-shadow: 0 6px 20px rgba(255, 117, 143, 0.6);
+}
+
+.kotak-surat {
+  /* Hapus background lama, ganti transparan karena pemutih diatur oleh kelas terpisah */
+  background: transparent !important;
+
+  width: 90%;
+  max-width: 600px;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  margin: 40px auto;
+
+  /* Wajib untuk menumpuk teks di atas foto */
+  position: relative;
+  overflow: hidden;
+  z-index: 10;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+/* KODE BARU: Wadah untuk menata foto berbaris ke bawah di background */
+.bg-susun-foto {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column; /* Mengatur foto berbaris vertikal dari atas ke bawah */
+  z-index: -2; /* Berada di paling belakang */
+  pointer-events: none;
+}
+
+/* KODE BARU: Mengatur setiap foto agar proporsional dan pas seukuran kotak */
+/* 1. Mengatur transparansi foto langsung agar memudar */
+.bg-susun-foto img {
+  width: 100%;
+  flex: 1;
+  object-fit: cover;
+
+  /* TAMBAHKAN LINE INI: Membuat foto dasar menjadi pudar (nilainya antara 0 sampai 1) */
+  opacity: 0.25 !important;
+}
+
+/* 2. Mempertebal lapisan putih di atas foto agar teks sangat kontras */
+.lapisan-pemutih {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  /* UBAH WARNA PUTIH MENJADI LEBIH TEBAL (dari 0.75 naik menjadi 0.88) */
+  background: rgba(255, 255, 255, 0.88) !important;
+  z-index: -1;
+}
+
+/* KODE BARU: Mengatur jeda kemunculan masing-masing foto bergantian */
+.slide-foto:nth-child(1) {
+  animation-delay: 0s;
+}
+.slide-foto:nth-child(2) {
+  animation-delay: 4s;
+}
+.slide-foto:nth-child(3) {
+  animation-delay: 8s;
+}
+.slide-foto:nth-child(4) {
+  animation-delay: 12s;
+}
+
+/* KODE BARU: Efek transisi memudar (Fading) saat pergantian foto */
+@keyframes gantiFotoOtomatis {
+  0% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.kotak-surat::-webkit-scrollbar {
+  width: 6px;
+}
+.kotak-surat::-webkit-scrollbar-track {
+  background: rgba(255, 253, 246, 0.1);
+}
+.kotak-surat::-webkit-scrollbar-thumb {
+  background: #ffb3c6;
+  border-radius: 10px;
+}
+
+h1 {
+  font-family: "Dancing Script", cursive;
+  color: #ff4d6d;
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.pembatas {
+  text-align: center;
+  color: #ff758f;
+  margin-bottom: 30px;
+  font-size: 1.2rem;
+}
+
+/* 1. Memperbesar bekas foto profil secara maksimum & mendekatkannya ke atas */
+.foto-container {
+  width: 260px !important; /* Saiz dinaikkan ke 260px supaya sangat besar */
+  height: 260px !important; /* Wajib sama dengan width untuk mengekalkan bentuk bulat */
+  max-width: 260px !important;
+  max-height: 260px !important;
+
+  /* Melaraskan margin: margin atas dikecilkan (10px) supaya rapat dengan tulisan di atasnya */
+  margin: 10px auto 30px auto !important;
+
+  position: relative;
+  z-index: 5;
+  display: block !important;
+}
+
+/* 2. Memastikan foto memenuhi ruang bulatan besar dengan bingkai yang cantik */
+.foto-container img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+
+  /* Bingkai frame yang tebal dan menyerlah sepadan dengan saiz foto yang besar */
+  border: 7px solid #ffffff !important;
+  box-shadow:
+    0 0 0 5px #ff758f,
+    0 12px 28px rgba(255, 117, 143, 0.45);
+
+  transition: transform 0.3s ease;
+}
+
+/* Kesan interaktif (hover) yang kekal lancar */
+.foto-container img:hover {
+  transform: scale(
+    1.03
+  ); /* Sedikit pembesaran sudah memadai kerana saiz asal sudah besar */
+  box-shadow:
+    0 0 0 6px #ff4d6d,
+    0 15px 35px rgba(255, 77, 109, 0.55);
+}
+
+.isi-surat p {
+  color: #4a4a4a;
+  line-height: 1.8;
+  font-size: 1.05rem;
+  margin-bottom: 25px;
+  text-align: justify;
+  text-indent: 30px;
+}
+
+.tanda-tangan {
+  font-family: "Dancing Script", cursive;
+  text-align: right;
+  font-size: 2.2rem;
+  color: #ff4d6d;
+  margin-top: 40px;
+  padding-bottom: 20px;
+}
+
+.container-tombol-galeri {
+  text-align: center;
+  margin: 30px 0 10px 0;
+}
+
+.btn-galeri {
+  background-color: #ff758f;
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 117, 143, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-galeri:hover {
+  transform: scale(1.05);
+  background-color: #ff4d6d;
+  box-shadow: 0 6px 20px rgba(255, 77, 109, 0.5);
+}
+
+.modal-galeri {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+  z-index: 10000;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.konten-galeri {
+  background: #fffdf6;
+  width: 90%;
+  max-width: 550px;
+  border-radius: 20px;
+  padding: 30px 20px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border: 4px double #ffb3c6;
+  text-align: center;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.konten-galeri h3 {
+  font-family: "Dancing Script", cursive;
+  color: #ff4d6d;
+  font-size: 2.5rem;
+  margin-bottom: 5px;
+}
+
+.sub-galeri {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.tombol-tutup {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 2rem;
+  color: #ff758f;
+  cursor: pointer;
+  font-weight: bold;
+  transition: color 0.2s;
+}
+
+.tombol-tutup:hover {
+  color: #ff4d6d;
+}
+
+.grid-foto {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.bingkai-foto {
+  background: white;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.bingkai-foto img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.tombol-musik {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  background-color: #ff758f;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 117, 143, 0.4);
+  transition: all 0.3s ease;
+}
+
+.tombol-musik:hover {
+  transform: scale(1.05);
+  background-color: #ff4d6d;
+  box-shadow: 0 6px 20px rgba(255, 77, 109, 0.6);
+}
+
+.hati-gugur {
+  position: fixed;
+  top: -10%;
+  color: #ff85a1;
+  user-select: none;
+  pointer-events: none;
+  z-index: -1;
+  animation: jatuh linear forwards;
+}
+
+@keyframes jatuh {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

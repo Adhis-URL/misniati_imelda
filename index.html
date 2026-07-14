@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Untuk Sayangku ❤️</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      /* FIX: Menaikkan z-index cover pembuka agar selalu berada di paling depan dan bisa diklik */
+      .cover-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 9999 !important; /* Sangat tinggi agar tidak tertutup efek hati */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: opacity 0.5s ease;
+      }
+
+      .konten-cover {
+        position: relative;
+        z-index: 10000 !important;
+      }
+
+      .btn-buka {
+        cursor: pointer;
+        position: relative;
+        z-index: 10001 !important;
+      }
+
+      /* Style tambahan untuk wadah video agar responsif dan estetis */
+      .video-container {
+        text-align: center;
+        margin-bottom: 25px;
+        width: 100%;
+      }
+      .video-container video {
+        width: 100%;
+        max-width: 400px;
+        border-radius: 15px;
+        border: 4px solid white;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        display: block;
+        margin: 0 auto;
+      }
+
+      /* Style Khusus Dekorasi Ramai di Sekitar Foto Profil */
+      .profil-wrapper {
+        position: relative;
+        display: inline-block;
+        margin: 20px auto;
+        padding: 15px;
+      }
+
+      .emot-dekorasi {
+        position: absolute;
+        font-size: 22px;
+        animation: mengapung 3s ease-in-out infinite alternate;
+        z-index: 2;
+        user-select: none;
+      }
+
+      /* Mengatur posisi setiap emot di sekeliling foto */
+      .emot-1 {
+        top: -5px;
+        left: -5px;
+        animation-delay: 0s;
+      }
+      .emot-2 {
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        animation-delay: 0.4s;
+      }
+      .emot-3 {
+        top: -5px;
+        right: -5px;
+        animation-delay: 0.8s;
+      }
+      .emot-4 {
+        top: 50%;
+        right: -20px;
+        transform: translateY(-50%);
+        animation-delay: 0.2s;
+      }
+      .emot-5 {
+        bottom: -5px;
+        right: -5px;
+        animation-delay: 0.6s;
+      }
+      .emot-6 {
+        bottom: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        animation-delay: 1s;
+      }
+      .emot-7 {
+        bottom: -5px;
+        left: -5px;
+        animation-delay: 1.2s;
+      }
+      .emot-8 {
+        top: 50%;
+        left: -20px;
+        transform: translateY(-50%);
+        animation-delay: 1.4s;
+      }
+
+      @keyframes mengapung {
+        0% {
+          transform: translateY(0) scale(1);
+        }
+        100% {
+          transform: translateY(-8px) scale(1.15);
+          filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.6));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="halaman-pembuka" class="cover-overlay">
+      <div class="konten-cover">
+        <div class="amplop">💌</div>
+        <h2>Ada surat cinta khusus buat kamu...</h2>
+        <p>Klik tombol di bawah untuk membuka</p>
+        <button class="btn-buka" onclick="bukaSurat()">Buka Surat ❤️</button>
+      </div>
+    </div>
+
+    <button class="tombol-musik" id="btnMusik" onclick="toggleMusik()">
+      ⏸️ Pause Music
+    </button>
+
+    <audio id="laguRomantis" loop>
+      <source src="lagu-kita.mp3" type="audio/mpeg" />
+      Browser kamu tidak mendukung pemutar musik.
+    </audio>
+
+    <div class="kotak-surat" style="text-align: center">
+      <div class="bg-susun-foto">
+        <img src="assets/a2.jpeg" alt="Latar 2" />
+        <img src="assets/a17.jpeg" alt="Latar 17" />
+        <img src="assets/a19.jpeg" alt="Latar 19" />
+        <img src="assets/a20.jpeg" alt="Latar 20" />
+        <div class="lapisan-pemutih"></div>
+      </div>
+
+      <h1>Dear<br />Misniati Imelda Ku ❤️</h1>
+      <div class="pembatas">✨ 💕 ✨</div>
+
+      <!-- AREA FOTO PROFIL DENGAN DEKORASI EMOT GEMAS -->
+      <div class="profil-wrapper">
+        <div class="emot-dekorasi emot-1">🎀</div>
+        <div class="emot-dekorasi emot-2">✨</div>
+        <div class="emot-dekorasi emot-3">💖</div>
+        <div class="emot-dekorasi emot-4">⭐</div>
+        <div class="emot-dekorasi emot-5">🧸</div>
+        <div class="emot-dekorasi emot-6">💕</div>
+        <div class="emot-dekorasi emot-7">🐾</div>
+        <div class="emot-dekorasi emot-8">🌸</div>
+
+        <div class="foto-container" style="margin: 0">
+          <img src="assets/a1.jpeg" alt="Foto Profil" />
+        </div>
+      </div>
+
+      <!-- ELEMEN VIDEO YANG OTOMATIS TERPUTAR -->
+      <div class="video-container">
+        <video autoplay muted loop playsinline id="videoMomen">
+          <source src="assets/video-kamu1.mp4" type="video/mp4" />
+          Browser kamu tidak mendukung pemutar video.
+        </video>
+      </div>
+
+      <div class="isi-surat" style="text-align: left">
+        <p>
+          Aku sengaja membuat website ini khusus untuk kamu. Iya, dari baris
+          kode pertama sampai terakhir, semuanya ditulis sambil memikirkan
+          senyuman kamu yang selalu bikin hariku jadi lebih cerah.
+        </p>
+
+        <p>
+          Terima kasih ya sudah hadir di hidupku. Terima kasih sudah menjadi
+          orang yang paling sabar, paling perhatian, and selalu ada buat aku
+          dalam kondisi apa pun. Aku bersyukur banget bisa memiliki kamu.
+        </p>
+
+        <p>
+          Sama seperti kotak surat ini yang bisa kamu <i>roll</i> (scroll) terus
+          ke bawah, rasa sayang dan cintaku ke kamu juga bakal terus mengalir
+          tanpa ada batasnya.
+        </p>
+
+        <p>
+          Mungkin aku bukan orang yang puitis, tapi lewat lembaran digital ini,
+          aku ingin kamu tahu kalau setiap detik yang aku lewatkan bersamamu
+          adalah momen favorit dalam hidupku.
+        </p>
+
+        <p>
+          Tetap sama-sama terus ya kita? Jangan bosen menghadapi segala tingkah
+          lakuku. I love you today, tomorrow, and forever, Sayang.
+        </p>
+
+        <p>
+          Maaf ya kalau keadaan memaksa kita harus menjalani hubungan ini dari
+          jarak yang jauh. Percayalah, kalau aku bisa memilih, aku pasti lebih
+          memilih ada di sampingmu, menemani setiap harimu, melihat senyummu
+          secara langsung, dan memelukmu saat kamu lelah.
+        </p>
+
+        <p>
+          Aku tahu LDR itu tidak mudah. Akan ada rasa rindu yang tidak bisa
+          langsung terobati, ada malam-malam yang terasa lebih sepi, dan ada
+          momen di mana kita hanya bisa saling menguatkan lewat layar. Tapi aku
+          ingin kamu tahu, sejauh apa pun jarak memisahkan kita, hatiku tetap
+          memilihmu.
+        </p>
+
+        <p>
+          Maaf kalau nanti aku tidak selalu bisa hadir saat kamu membutuhkanku.
+          Maaf kalau pelukanku harus digantikan oleh kata-kata dan panggilan
+          video. Namun, cintaku tidak pernah berkurang sedikit pun. Justru
+          setiap hari aku semakin yakin bahwa kamu adalah seseorang yang ingin
+          kuperjuangkan.
+        </p>
+
+        <p>
+          Terima kasih karena masih mau bertahan, percaya, dan mencintaiku.
+          Tolong bersabar ya, sayang. Anggap saja jarak ini sedang mengajarkan
+          kita arti kesetiaan, kepercayaan, dan perjuangan. Aku berjanji akan
+          terus menjaga hati ini hanya untukmu, sampai akhirnya nanti kita tidak
+          perlu lagi mengucapkan "selamat malam" lewat layar, melainkan secara
+          langsung di samping satu sama lain.
+        </p>
+
+        <p>
+          Aku sayang kamu, lebih dari yang bisa dijelaskan dengan kata-kata.
+          Jadi, jangan pernah ragu ya. Sejauh apa pun jarak kita, rumah hatiku
+          tetap kamu. 🤍
+        </p>
+
+        <p>
+          Sayang, maaf ya kalau dokumentasi yang aku simpan kebanyakan diambil
+          saat kita lagi virtual. Bukan karena nggak ada momen lain, tapi karena
+          setiap detik bareng kamu, meski cuma lewat layar, tetap berharga buat
+          aku. Aku cuma ingin mengabadikan setiap kenangan kecil kita sebagai
+          pengingat kalau jarak nggak pernah mengurangi rasa sayangku ke kamu.
+        </p>
+
+        <div class="container-tombol-galeri" style="text-align: center">
+          <button class="btn-galeri" onclick="bukaGaleri()">
+            lihat galeri foto 📸
+          </button>
+        </div>
+
+        <div class="tanda-tangan">
+          Dari pacarmu,<br />
+          [Om_Adhiss]
+        </div>
+      </div>
+    </div>
+
+    <div id="modalGaleri" class="modal-galeri">
+      <div class="konten-galeri">
+        <span class="tombol-tutup" onclick="tutupGaleri()">&times;</span>
+        <h3>Our Sweet Memories ✨</h3>
+        <p class="sub-galeri">Setiap momen bersamamu adalah favoritku</p>
+
+        <div class="grid-foto">
+          <div class="bingkai-foto">
+            <img src="assets/a3.jpeg" alt="Memori 3" />
+          </div>
+          <div class="bingkai-foto">
+            <img src="assets/a4.jpeg" alt="Memori 4" />
+          </div>
+          <div class="bingkai-foto">
+            <img src="assets/a5.jpeg" alt="Memori 5" />
+          </div>
+          <div class="bingkai-foto">
+            <img src="assets/a6.jpeg" alt="Memori 6" />
+          </div>
+          <div class="bingkai-foto">
+            <img src="assets/a7.jpeg" alt="Memori 7" />
+          </div>
+          <div class="bingkai-foto">
+            <img src="assets/a8.jpeg" alt="Memori 8" />
+          </div>
+          <div class="bingkai-foto">
+            <img src="assets/a9.jpeg" alt="Memori 9" />
+          </div>
+          <div class="bingkai-foto">
+            <img src="assets/a10.jpeg" alt="Memori 10" />
+          </div>
+          <div class="bingkai-foto">
+            <img src="assets/a11.jpeg" alt="Memori 11" />
+          </div>
+          <div class="bingkai-foto">
+            <img src="assets/a12.jpeg" alt="Memori 12" />
+          </div>
+          <div class="bingkai-foto">
+            <img src="assets/a13.jpeg" alt="Memori 13" />
+          </div>
+          <div class="bingkai-foto">
+            <img src="assets/a14.jpeg" alt="Memori 14" />
+          </div>
+          <div class="bingkai-foto">
+            <img src="assets/a15.jpeg" alt="Memori 15" />
+          </div>
+          <div class="bingkai-foto">
+            <img src="assets/a16.jpeg" alt="Memori 16" />
+          </div>
+          <div class="bingkai-foto">
+            <img src="assets/a17.jpeg" alt="Memori 17" />
+          </div>
+          <div class="bingkai-foto">
+            <img src="assets/a18.jpeg" alt="Memori 18" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function bukaSurat() {
+        const cover = document.getElementById("halaman-pembuka");
+        const lagu = document.getElementById("laguRomantis");
+        const tombol = document.getElementById("btnMusik");
+
+        if (cover) {
+          cover.style.opacity = "0";
+          setTimeout(() => {
+            cover.style.display = "none";
+          }, 500);
+        }
+
+        if (lagu) {
+          lagu
+            .play()
+            .then(() => {
+              if (tombol) tombol.innerHTML = "⏸️ Pause Music";
+            })
+            .catch((err) => {
+              console.log("Musik diblokir oleh kebijakan browser: ", err);
+            });
+        }
+      }
+
+      function toggleMusik() {
+        const lagu = document.getElementById("laguRomantis");
+        const tombol = document.getElementById("btnMusik");
+
+        if (lagu && tombol) {
+          if (lagu.paused) {
+            lagu.play();
+            tombol.innerHTML = "⏸️ Pause Music";
+            tombol.style.backgroundColor = "#ff4d6d";
+          } else {
+            lagu.pause();
+            tombol.innerHTML = "🎵 Play Music";
+            tombol.style.backgroundColor = "#ff758f";
+          }
+        }
+      }
+
+      function bukaGaleri() {
+        const modal = document.getElementById("modalGaleri");
+        if (modal) {
+          modal.style.display = "flex";
+          setTimeout(() => {
+            modal.style.opacity = "1";
+          }, 10);
+        }
+      }
+
+      // Pastikan fungsi ini menutup dengan benar dan menyembunyikan display-nya
+      function tutupGaleri() {
+        const modal = document.getElementById("modalGaleri");
+        if (modal) {
+          modal.style.opacity = "0";
+          setTimeout(() => {
+            modal.style.display = "none";
+          }, 400);
+        }
+      }
+
+      function buatHati() {
+        const hati = document.createElement("div");
+        hati.classList.add("hati-gugur");
+        hati.innerHTML = "❤️";
+        hati.style.left = Math.random() * 100 + "vw";
+        hati.style.animationDuration = Math.random() * 3 + 2 + "s";
+        hati.style.opacity = Math.random();
+        hati.style.fontSize = Math.random() * 15 + 15 + "px";
+
+        // Mengatur z-index hati gugur agar berada di bawah halaman pembuka
+        hati.style.zIndex = "100";
+
+        document.body.appendChild(hati);
+
+        setTimeout(() => {
+          hati.remove();
+        }, 5000);
+      }
+      setInterval(buatHati, 300);
+    </script>
+  </body>
+</html>
